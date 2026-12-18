@@ -13,6 +13,11 @@
     justify-content: center;
 }
 
+@mixin flex-row-space-between{
+    display: flex;
+    justify-content: space-between;
+}
+
 @mixin flex-row-start{
     display: flex;
     flex-direction: row;

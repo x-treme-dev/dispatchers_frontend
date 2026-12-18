@@ -2,15 +2,20 @@
 @use '../base/mixins' as *;
 
 .top-control-panel{
-    @include flex-row-start;
+    @include flex-row-space-between;
     height: 10vh;
     min-height: 100px;
     background-color: $bg-color-blue;
 
-        &__wrapper{
+        &__left{
             @include flex-row-start;
             align-items: center;
             margin-left: $offset-10;
+        }
+
+
+          &__right{
+            margin-right: $offset-10;
         }
 
                 &__logo{
@@ -25,6 +30,13 @@
                 &__info{
                     &_p{
                         font-size: $info-font-size;
+                        margin-bottom: $offset-3;
+                        color:  white;
+                    }
+
+                    &_span{
+                        color: $text-font-color;
                     }
                 }
+
 }
