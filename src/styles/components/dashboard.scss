@@ -1,8 +1,9 @@
 @use '../base/variables' as *;
 @use '../base/mixins' as *;
 
-.top-control-panel{
+.top-panel{
     @include flex-row-space-between;
+    flex-wrap: wrap;
     height: 10vh;
     min-height: 100px;
     background-color: $bg-color-blue;
@@ -10,33 +11,109 @@
         &__left{
             @include flex-row-start;
             align-items: center;
-            margin-left: $offset-10;
-        }
+            padding-left: $offset-10;
+            width:40%;
 
+            &_logo{
+                    width: 100%;
+                    max-width: 140px; 
+                   &_img{
+                        display: block;
+                        width: 100%;   
+                    }
+            }
 
-          &__right{
-            margin-right: $offset-10;
-        }
-
-                &__logo{
-                    &_img{
-                    display: block;
-                    width: 90%;
-                    max-width: 130px;
-                }
-
-                }
-
-                &__info{
+            &_info{
+                   @include flex-column; 
+                   padding: $offset-4;
                     &_p{
                         font-size: $info-font-size;
-                        margin-bottom: $offset-3;
                         color:  white;
                     }
 
                     &_span{
                         color: $text-font-color;
                     }
+            }
+
+        }
+
+
+        &__center{
+             
+             padding: $offset-2 $offset-10 0 0;
+             width: 35%;
+                &_select-user{
+                    &_list{
+                        @include select-list;
+
+                        min-width: 150px;
+                     
+                    }
                 }
+        }
+
+
+        &__right{
+            padding-top: $offset-1;
+            width:20%;
+
+            &_link{
+                @include dashboard-link;
+            }
+           
+        }
 
 }
+
+
+  @media (min-width: 768px) and (max-width: 1024px) {
+          
+    .top-panel{
+       @include flex-column; 
+
+        &__left{
+             
+ 
+            &_info{
+                    
+                    &_p{
+                        font-size: $info-font-size - 0.2;
+                        color:  white;
+                    }
+
+                    
+            }
+        }
+    }
+}
+
+
+
+    @media (min-width:320px) and (max-width:767px){
+
+     .top-panel{
+       @include flex-column; 
+
+        &__left{
+             
+ 
+            &_info{
+                    
+                    &_p{
+                        font-size: $info-font-size - 0.2;
+                        color:  white;
+                    }
+
+                    
+            }
+        }
+    }
+
+        
+    }
+
+
+
+
+ 

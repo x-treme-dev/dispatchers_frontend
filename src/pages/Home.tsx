@@ -23,7 +23,7 @@ export function Home() {
             <>
               <div className='nav__inner'>
                 <h2 className='nav__h2'>Добро пожаловать, {user?.name}!</h2>
-                <Link className='nav__inner_link' to="/dashboard">Панель управления</Link>
+                <Link className='nav__inner_link' to="/super_admin/dashboard">Панель управления</Link>
               </div>
             </>
           ) : (

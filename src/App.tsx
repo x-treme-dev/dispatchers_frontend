@@ -5,6 +5,7 @@ import { Login } from './pages/Login';
 import { Register } from './pages/Register';
 import { Tickets } from './pages/Tickets';
 import { Dashboard } from './pages/Dashboard';
+import { SuperAdminDashboard } from './pages/SuperAdminDashboard';
 import { Home } from './pages/Home';
 import { ProtectedRoute } from './pages/ProtectedRoute';
 
@@ -38,6 +39,15 @@ function App() {
               </ProtectedRoute>
             }
           />
+
+            <Route
+              path="/super_admin/dashboard"
+              element={
+                <ProtectedRoute allowedRoles={['super_admin']}>
+                  <SuperAdminDashboard />
+                </ProtectedRoute>
+              }
+            />
 
             <Route
               path="/tickets"

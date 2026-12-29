@@ -8,15 +8,18 @@ export function Login() {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   // Tеперь используем isAuthenticated
-  const { login, loading, error, isAuthenticated } = useAuth();
+  const { login, loading, error, isAuthenticated, user } = useAuth();
   const navigate = useNavigate();
 
   // Редирект при успешной авторизации
-  useEffect(() => {
-    if (isAuthenticated) {
-      navigate('/dashboard', { replace: true });
+ useEffect(() => {
+    if (isAuthenticated && user) {
+      const target = user.role === 'super_admin'
+        ? '/super_admin/dashboard'
+        : '/dashboard';
+      navigate(target, { replace: true });
     }
-  }, [isAuthenticated, navigate]);
+  }, [isAuthenticated, user, navigate]);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();

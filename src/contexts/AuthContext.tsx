@@ -89,24 +89,12 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
   };
 
   // Выход
-  /*
   const logout = async () => {
     await authAPI.logout();
     // authAPI.logout уже чистит localStorage, но мы также сбрасываем состояние
     setUser(null);
     setError(null);
-  }; */
-
-  const logout = async () => {
-  try {
-    await authAPI.logout();
-  } catch (err) {
-    console.error('Logout error:', err);
-  } finally {
-    setUser(null);
-    setError(null);
-  }
-};
+  };
 
   const value: AuthContextType = {
     user,

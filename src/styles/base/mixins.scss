@@ -48,6 +48,18 @@
     }
 }
 
+@mixin dashboard-link{
+    text-decoration: none;
+    font-size: $link-font-size;
+    color: white;
+    font-size: $info-font-size;
+     &:hover {
+        color: $login-color-blue;           
+        text-decoration: underline; 
+        transition: all 0.3s ease;  
+    }
+}
+
  @mixin input{
      width: $input-width;
      height: $input-height;
@@ -92,3 +104,27 @@
     text-align: center;
     margin-top: $offset-2
 }
+
+ 
+@mixin select-list{
+        background: #39A1E6;
+        outline: none; 
+        border: none;
+        padding: 10px 20px;
+        transition: 0.4s;
+        color:  #fff;
+        font-size: $info-font-size;
+
+        select:hover,
+        select:focus {
+         background: #fff;
+        }
+    
+        option {
+            background: #ffffff;
+            color:  $login-color-blue;
+            outline: none; 
+        }          
+} 
+
+ 

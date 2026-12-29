@@ -41,9 +41,11 @@ export function Dashboard() {
              
              </div>
              <p>
-              <Link to="/register">Создать заявку</Link>
-              <Link to="/tickets">Все заявки</Link>
-              </p>
+             {/* 
+              <Link to="/register">Создать заявку</Link> 
+              <Link to="/tickets">Все заявки</Link> */
+              }
+               </p>
             </nav>
    
       </div>
