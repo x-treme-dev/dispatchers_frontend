@@ -32,19 +32,28 @@ export function SuperAdminDashboard() {
                 <p className='top-panel__left_info_p'><span className='top-panel__left_info_span'>Login:</span> {user?.email || 'Не указан'}</p>
               </div>
             </div>
-
-            <div className='top-panel__center'>
-                  <div className='top-panel__center_select-user'>
-                    <select className='top-panel__center_select-user_list' value={view} onChange={(e) => setView(e.target.value)}>
-                    <option >Пользователи</option>
-                    <option value="#">Создать</option>
-                    </select>
+            
+           
+                <div className='top-panel__center'>
+                      <div className='top-panel__center_select-user'>
+                        <select className='top-panel__center_select-user_list' value={view} onChange={(e) => setView(e.target.value)}>
+                        <option className='top-panel__center_select-user_list_opt' >Пользователи</option>
+                        <option className='top-panel__center_select-user_list_opt' value="#">Создать</option>
+                        </select>
+                       </div>
+                      {/*
+                       <div className='top-panel__center_select-user'>
+                        <select className='top-panel__center_select-user_list' value={view} onChange={(e) => setView(e.target.value)}>
+                        <option className='top-panel__center_select-user_list_opt' >Пользователи</option>
+                        <option className='top-panel__center_select-user_list_opt' value="#">Создать</option>
+                        </select>
+                       </div> */}
                 </div>
-            </div>
 
-            <div className='top-panel__right'>
-                        <Link className='top-panel__right_link' to="/login" onClick={handleLogout}>Выйти</Link>
-            </div>   
+                <div className='top-panel__right'>
+                            <Link className='top-panel__right_link' to="/login" onClick={handleLogout}>Выйти</Link>
+                </div> 
+             
       </div>
       
       <div className='container'>
